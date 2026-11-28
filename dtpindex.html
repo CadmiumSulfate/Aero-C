@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AERO-C | 3D Printed Cervical Support, Perfected.</title>
+    <meta
+      name="description"
+      content="A 3D printed cervical splint, re-engineered for lightness, airflow, and all-day comfort."
+    />
+    <style>
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("./node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url("./node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url("./node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url("./node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2")
+          format("woff2");
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        color-scheme: dark;
+        --bg-primary: #050505;
+        --bg-secondary: #0a0a0c;
+        --blue: #0050ff;
+        --cyan: #00d6ff;
+        --text-heading: rgba(255, 255, 255, 0.92);
+        --text-body: rgba(255, 255, 255, 0.6);
+      }
+
+      html {
+        background-color: var(--bg-primary);
+        color: var(--text-heading);
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display",
+          "SF Pro Text", "Segoe UI", sans-serif;
+      }
+
+      body {
+        background-color: var(--bg-primary);
+        overflow-x: hidden;
+        line-height: 1.5;
+      }
+
+      ::selection {
+        background: rgba(0, 214, 255, 0.22);
+        color: #ffffff;
+      }
+
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #050505;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.14);
+        border-radius: 9999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(0, 214, 255, 0.4);
+      }
+
+      .heading-gradient {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.98) 42%,
+          rgba(224, 247, 255, 0.92) 78%,
+          rgba(0, 214, 255, 0.72) 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 28px rgba(0, 214, 255, 0.1));
+      }
+
+      /* Navbar */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        height: 56px;
+        opacity: 0.18;
+        background-color: rgba(5, 5, 5, 0.12);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0);
+        transition:
+          opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+          background-color 0.45s ease,
+          backdrop-filter 0.45s ease,
+          border-color 0.45s ease;
+      }
+
+      .navbar:hover,
+      .navbar.scrolled {
+        opacity: 1;
+      }
+
+      .navbar.scrolled {
+        background-color: rgba(5, 5, 5, 0.75);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom-color: rgba(255, 255, 255, 0.06);
+      }
+
+      .nav-inner {
+        max-width: 1280px;
+        height: 100%;
+        margin: 0 auto;
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand-btn {
+        background: none;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        color: rgba(255, 255, 255, 0.95);
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+      }
+
+      .brand-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 9999px;
+        background: var(--cyan);
+        box-shadow: 0 0 10px var(--cyan);
+        transition: transform 0.3s ease;
+      }
+      .brand-btn:hover .brand-dot {
+        transform: scale(1.25);
+      }
+
+      .nav-links {
+        display: none;
+        align-items: center;
+        gap: 28px;
+      }
+      @media (min-width: 768px) {
+        .nav-links {
+          display: flex;
+        }
+      }
+
+      .nav-link {
+        position: relative;
+        background: none;
+        border: none;
+        padding: 4px 0;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        color: rgba(255, 255, 255, 0.55);
+        transition: color 0.2s ease;
+      }
+      .nav-link:hover {
+        color: rgba(255, 255, 255, 0.9);
+      }
+      .nav-link.active {
+        color: rgba(255, 255, 255, 0.96);
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1.5px;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, var(--blue), var(--cyan));
+        opacity: 0;
+        transform: scaleX(0);
+        transition:
+          opacity 0.25s ease,
+          transform 0.25s ease;
+      }
+      .nav-link:hover::after {
+        opacity: 0.6;
+        transform: scaleX(1);
+      }
+      .nav-link.active::after {
+        opacity: 1;
+        transform: scaleX(1);
+      }
+
+      .cta-gradient-border {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: none;
+        border-radius: 9999px;
+        padding: 7px 16px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: rgba(255, 255, 255, 0.95);
+        cursor: pointer;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 80, 255, 0.16),
+          rgba(0, 214, 255, 0.12)
+        );
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+        transition:
+          box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .cta-gradient-border::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        padding: 1px;
+        border-radius: inherit;
+        background: linear-gradient(135deg, var(--blue), var(--cyan));
+        -webkit-mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+      }
+      .cta-gradient-border:hover {
+        box-shadow:
+          0 0 28px rgba(0, 214, 255, 0.32),
+          0 0 12px rgba(0, 80, 255, 0.25);
+      }
+
+      /* Scrollytelling Section */
+      .scrolly-section {
+        position: relative;
+        height: 460vh;
+        width: 100%;
+        background-color: var(--bg-primary);
+      }
+
+      .sticky-stage {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        width: 100%;
+        overflow: hidden;
+        background-color: var(--bg-primary);
+      }
+
+      .radial-bg {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          circle at 50% 48%,
+          #050815 0%,
+          #050505 68%
+        );
+      }
+
+      .subtle-grid {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.75;
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px
+          );
+        background-size: 72px 72px;
+        mask-image: radial-gradient(
+          ellipse 68% 62% at 50% 50%,
+          #000 10%,
+          transparent 100%
+        );
+        -webkit-mask-image: radial-gradient(
+          ellipse 68% 62% at 50% 50%,
+          #000 10%,
+          transparent 100%
+        );
+      }
+
+      .aura-glow {
+        position: absolute;
+        left: 50%;
+        top: 54%;
+        width: min(58vw, 768px);
+        height: 44vh;
+        transform: translate(-50%, -50%);
+        border-radius: 9999px;
+        filter: blur(110px);
+        pointer-events: none;
+        background: radial-gradient(
+          circle,
+          rgba(0, 80, 255, 0.18) 0%,
+          rgba(0, 214, 255, 0.08) 45%,
+          transparent 75%
+        );
+        opacity: 0.4;
+      }
+
+      #aero-canvas {
+        position: relative;
+        z-index: 10;
+        display: block;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 0.7s ease;
+      }
+      #aero-canvas.ready {
+        opacity: 1;
+      }
+
+      .vignette-radial {
+        position: absolute;
+        inset: 0;
+        z-index: 11;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse 84% 76% at 50% 53%,
+          transparent 52%,
+          rgba(5, 5, 5, 0.75) 84%,
+          #050505 100%
+        );
+      }
+      .vignette-top {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 112px;
+        z-index: 11;
+        pointer-events: none;
+        background: linear-gradient(
+          to bottom,
+          #050505,
+          rgba(5, 5, 5, 0.5),
+          transparent
+        );
+      }
+      .vignette-bottom {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 128px;
+        z-index: 11;
+        pointer-events: none;
+        background: linear-gradient(
+          to top,
+          #050505,
+          rgba(5, 5, 5, 0.6),
+          transparent
+        );
+      }
+
+      /* Story Overlays */
+      .beats-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 24px;
+        pointer-events: none;
+      }
+      @media (min-width: 640px) {
+        .beats-layer {
+          padding: 0 40px;
+        }
+      }
+
+      .beat {
+        position: absolute;
+        will-change: opacity, transform;
+      }
+
+      .beat-hero-top {
+        left: 0;
+        right: 0;
+        top: 10.5vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 0 16px;
+      }
+
+      .eyebrow-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+        padding: 5px 14px;
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.03);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: rgba(0, 214, 255, 0.9);
+      }
+
+      .hero-title {
+        font-size: clamp(3rem, 7vw, 5.25rem);
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 1.02;
+      }
+
+      .hero-subtitle {
+        margin-top: 10px;
+        font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .beat-hero-bottom {
+        left: 0;
+        right: 0;
+        bottom: 5.5vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 0 16px;
+      }
+
+      .supporting-copy {
+        max-width: 560px;
+        font-size: 15px;
+        line-height: 1.65;
+        color: var(--text-body);
+      }
+      @media (min-width: 640px) {
+        .supporting-copy {
+          font-size: 16px;
+        }
+      }
+
+      .scroll-cue {
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        color: rgba(255, 255, 255, 0.4);
+      }
+      .scroll-cue span {
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+      }
+      .bounce {
+        animation: bounce 1.8s infinite;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(4px);
+        }
+      }
+
+      .beat-side {
+        max-width: 440px;
+        top: 16vh;
+      }
+      .beat-left {
+        left: 24px;
+      }
+      .beat-right {
+        right: 24px;
+      }
+      @media (min-width: 640px) {
+        .beat-left {
+          left: 40px;
+        }
+        .beat-right {
+          right: 40px;
+        }
+      }
+      @media (min-width: 768px) {
+        .beat-side {
+          top: 50%;
+          transform: translateY(-50%);
+        }
+        .beat-right {
+          text-align: right;
+        }
+      }
+
+      .beat-card {
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: rgba(5, 5, 5, 0.55);
+        padding: 24px;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+      @media (min-width: 768px) {
+        .beat-card-clear {
+          border-color: transparent;
+          background: transparent;
+          padding: 0;
+          backdrop-filter: none;
+        }
+      }
+
+      .beat-eyebrow {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--cyan);
+      }
+
+      .beat-heading {
+        margin-top: 10px;
+        font-size: clamp(1.9rem, 3.8vw, 3rem);
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+      }
+
+      .beat-body {
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        font-size: 16px;
+        line-height: 1.65;
+        color: var(--text-body);
+        list-style: none;
+      }
+      @media (min-width: 640px) {
+        .beat-body {
+          font-size: 17px;
+        }
+      }
+
+      .highlight-line {
+        color: rgba(255, 255, 255, 0.86);
+        font-weight: 500;
+      }
+
+      .tag-row {
+        margin-top: 18px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .feature-tag {
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.03);
+        padding: 4px 12px;
+        font-size: 11px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.76);
+      }
+
+      .beat-final-top {
+        left: 0;
+        right: 0;
+        top: 10.5vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 0 16px;
+      }
+      .final-heading {
+        font-size: clamp(2.25rem, 5.5vw, 4.5rem);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.05;
+      }
+      .final-sub {
+        margin-top: 12px;
+        max-width: 560px;
+        font-size: clamp(1rem, 1.8vw, 1.25rem);
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.76);
+      }
+
+      .beat-final-bottom {
+        left: 0;
+        right: 0;
+        bottom: 6vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        text-align: center;
+        padding: 0 16px;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: none;
+        border-radius: 9999px;
+        padding: 12px 28px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #ffffff;
+        cursor: pointer;
+        background: linear-gradient(90deg, var(--blue), var(--cyan));
+        box-shadow: 0 8px 32px rgba(0, 130, 255, 0.4);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .btn-primary:hover {
+        transform: scale(1.02);
+        box-shadow: 0 10px 40px rgba(0, 214, 255, 0.5);
+      }
+
+      .btn-secondary {
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(5, 5, 5, 0.72);
+        padding: 12px 24px;
+        font-size: 14px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.85);
+        cursor: pointer;
+        backdrop-filter: blur(12px);
+        transition:
+          border-color 0.25s ease,
+          color 0.25s ease;
+      }
+      .btn-secondary:hover {
+        border-color: rgba(0, 214, 255, 0.5);
+        color: #ffffff;
+      }
+
+      .micro-copy {
+        font-size: 12px;
+        letter-spacing: 0.02em;
+        color: rgba(255, 255, 255, 0.45);
+      }
+
+      /* Right-edge chapter rail */
+      .chapter-rail {
+        position: absolute;
+        right: 28px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 30;
+        display: none;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 14px;
+      }
+      @media (min-width: 768px) {
+        .chapter-rail {
+          display: flex;
+        }
+      }
+
+      .rail-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+      .rail-label {
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.4);
+        opacity: 0;
+        transform: translateX(4px);
+        transition:
+          opacity 0.25s ease,
+          transform 0.25s ease,
+          color 0.25s ease;
+      }
+      .rail-item:hover .rail-label {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .rail-item.active .rail-label {
+        opacity: 1;
+        transform: translateX(0);
+        color: rgba(255, 255, 255, 0.88);
+      }
+      .rail-tick {
+        display: block;
+        width: 2px;
+        height: 8px;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.25);
+        transition: all 0.3s ease;
+      }
+      .rail-item:hover .rail-tick {
+        height: 12px;
+        background: rgba(255, 255, 255, 0.6);
+      }
+      .rail-item.active .rail-tick {
+        width: 4px;
+        height: 20px;
+        background: linear-gradient(180deg, var(--blue), var(--cyan));
+        box-shadow: 0 0 10px rgba(0, 214, 255, 0.6);
+      }
+
+      .loader-pill {
+        position: absolute;
+        bottom: 20px;
+        left: 24px;
+        z-index: 30;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px;
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(10, 10, 12, 0.8);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        color: rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(8px);
+        transition: opacity 0.4s ease;
+      }
+      .loader-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 9999px;
+        background: var(--cyan);
+        animation: pulse 1.2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+      }
+
+      /* Specs Section */
+      .specs-section {
+        position: relative;
+        z-index: 20;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        background-color: var(--bg-secondary);
+        padding: 112px 0 120px;
+      }
+      .specs-glow {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 360px;
+        pointer-events: none;
+        opacity: 0.5;
+        background: radial-gradient(
+          ellipse 60% 50% at 50% 0%,
+          rgba(0, 80, 255, 0.12),
+          transparent 75%
+        );
+      }
+      .specs-inner {
+        position: relative;
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      @media (min-width: 640px) {
+        .specs-inner {
+          padding: 0 40px;
+        }
+      }
+
+      .specs-title {
+        margin-top: 12px;
+        font-size: clamp(2.1rem, 4.5vw, 3rem);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+      }
+
+      .specs-card {
+        margin-top: 52px;
+        overflow: hidden;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background-color: var(--bg-primary);
+      }
+
+      .specs-card-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 20px 28px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .specs-row {
+        display: grid;
+        gap: 6px;
+        padding: 20px 28px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .specs-row:first-child {
+        border-top: none;
+      }
+      @media (min-width: 640px) {
+        .specs-row {
+          grid-template-columns: 4fr 8fr;
+          align-items: center;
+          gap: 24px;
+        }
+      }
+      .spec-label {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(0, 214, 255, 0.9);
+      }
+      .spec-value {
+        font-size: 15px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .footer {
+        margin-top: 72px;
+        padding-top: 32px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.4);
+      }
+      .replay-btn {
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: transparent;
+        padding: 7px 16px;
+        font-size: 12px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.72);
+        cursor: pointer;
+        transition:
+          border-color 0.25s ease,
+          color 0.25s ease;
+      }
+      .replay-btn:hover {
+        border-color: rgba(255, 255, 255, 0.28);
+        color: #ffffff;
+      }
+
+      /* Experience Modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+      .modal-backdrop.open {
+        display: flex;
+      }
+      .modal-box {
+        position: relative;
+        width: 100%;
+        max-width: 512px;
+        overflow: hidden;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: var(--bg-secondary);
+        padding: 28px;
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85);
+      }
+      .modal-glow {
+        position: absolute;
+        top: -96px;
+        left: 50%;
+        width: 288px;
+        height: 176px;
+        transform: translateX(-50%);
+        border-radius: 9999px;
+        filter: blur(48px);
+        opacity: 0.35;
+        pointer-events: none;
+        background: radial-gradient(
+          circle,
+          rgba(0, 214, 255, 0.45),
+          rgba(0, 80, 255, 0.15) 60%,
+          transparent 100%
+        );
+      }
+      .modal-head {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .close-btn {
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.03);
+        padding: 8px;
+        color: rgba(255, 255, 255, 0.6);
+        cursor: pointer;
+        display: inline-flex;
+      }
+      .close-btn:hover {
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.25);
+      }
+      .track-option {
+        width: 100%;
+        text-align: left;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.02);
+        padding: 14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .track-option.selected {
+        border-color: rgba(0, 214, 255, 0.5);
+        background: rgba(0, 80, 255, 0.1);
+        box-shadow: 0 0 20px rgba(0, 214, 255, 0.1);
+      }
+      .field-input {
+        width: 100%;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: #050505;
+        padding: 10px 14px;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.9);
+        outline: none;
+      }
+      .field-input:focus {
+        border-color: rgba(0, 214, 255, 0.6);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Minimal Apple-Style Sticky Glassmorphism Navbar -->
+    <header id="navbar" class="navbar">
+      <div class="nav-inner">
+        <button
+          type="button"
+          class="brand-btn"
+          onclick="jumpToProgress(0)"
+          aria-label="AERO-C Overview"
+        >
+          <span class="brand-dot"></span>
+          <span>AERO-C</span>
+        </button>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <button
+            type="button"
+            class="nav-link active"
+            data-nav="overview"
+            onclick="jumpToProgress(0)"
+          >
+            Overview
+          </button>
+          <button
+            type="button"
+            class="nav-link"
+            data-nav="design"
+            onclick="jumpToProgress(0.26)"
+          >
+            Design
+          </button>
+          <button
+            type="button"
+            class="nav-link"
+            data-nav="breathability"
+            onclick="jumpToProgress(0.52)"
+          >
+            Breathability
+          </button>
+          <button
+            type="button"
+            class="nav-link"
+            data-nav="comfort"
+            onclick="jumpToProgress(0.73)"
+          >
+            Comfort
+          </button>
+          <button
+            type="button"
+            class="nav-link"
+            data-nav="specs"
+            onclick="jumpToSpecs()"
+          >
+            Specs
+          </button>
+        </nav>
+
+        <button
+          type="button"
+          class="cta-gradient-border"
+          onclick="openModal()"
+        >
+          Discover AERO-C
+        </button>
+      </div>
+    </header>
+
+    <!-- Scroll-Linked 118-Frame Story Stage -->
+    <section id="overview" class="scrolly-section">
+      <div class="sticky-stage">
+        <div class="radial-bg"></div>
+        <div class="subtle-grid"></div>
+        <div id="aura-glow" class="aura-glow"></div>
+
+        <canvas
+          id="aero-canvas"
+          aria-label="AERO-C 3D printed cervical splint 360 degree showcase"
+        ></canvas>
+
+        <div class="vignette-radial"></div>
+        <div class="vignette-top"></div>
+        <div class="vignette-bottom"></div>
+
+        <!-- 5 Storytelling Beats -->
+        <div class="beats-layer">
+          <!-- Beat 1: 0-15% -->
+          <div id="beat-1-top" class="beat beat-hero-top">
+            <span class="eyebrow-pill">3D Printed Cervical Splint</span>
+            <h1 class="heading-gradient hero-title">AERO-C</h1>
+            <p class="hero-subtitle">Support, perfected.</p>
+          </div>
+          <div id="beat-1-bottom" class="beat beat-hero-bottom">
+            <p class="supporting-copy">
+              A 3D printed cervical splint, re-engineered for lightness, airflow,
+              and all-day comfort.
+            </p>
+            <div class="scroll-cue">
+              <span>Scroll</span>
+              <svg
+                class="bounce"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#00D6FF"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Beat 2: 15-40% -->
+          <div id="beat-2" class="beat beat-side beat-left" style="opacity: 0">
+            <div class="beat-card beat-card-clear">
+              <p class="beat-eyebrow">01 / Structure</p>
+              <h2 class="heading-gradient beat-heading">
+                Precision-engineered for support.
+              </h2>
+              <div class="beat-body">
+                <p>
+                  A contoured 3D printed shell holds the neck steady while
+                  staying remarkably light.
+                </p>
+                <p>
+                  Every curve is shaped for alignment, stability, and comfort,
+                  hour after hour.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Beat 3: 40-65% -->
+          <div id="beat-3" class="beat beat-side beat-right" style="opacity: 0">
+            <div class="beat-card beat-card-clear">
+              <p class="beat-eyebrow">02 / Breathability</p>
+              <h2 class="heading-gradient beat-heading">
+                Breathable by design.
+              </h2>
+              <ul class="beat-body">
+                <li>
+                  Organic perforations let air move freely across the skin.
+                </li>
+                <li>Heat and moisture escape, so comfort lasts longer.</li>
+                <li class="highlight-line">
+                  Strong where it matters, open where it counts.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Beat 4: 65-85% -->
+          <div id="beat-4" class="beat beat-side beat-left" style="opacity: 0">
+            <div class="beat-card">
+              <p class="beat-eyebrow">03 / Comfort &amp; Fit</p>
+              <h2 class="heading-gradient beat-heading">
+                Comfort you can wear all day.
+              </h2>
+              <div class="beat-body">
+                <p>
+                  Soft, skin-friendly padding cradles the chin and rim without
+                  pressure points.
+                </p>
+                <p>
+                  An open side window and adjustable strap slots allow a secure,
+                  personalized fit.
+                </p>
+              </div>
+              <div class="tag-row">
+                <span class="feature-tag">3D Printed</span>
+                <span class="feature-tag">Perforations</span>
+                <span class="feature-tag">Chin Support</span>
+                <span class="feature-tag">Side Window</span>
+                <span class="feature-tag">Rear Strap Slots</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Beat 5: 85-100% -->
+          <div id="beat-5-top" class="beat beat-final-top" style="opacity: 0">
+            <h2 class="heading-gradient final-heading">
+              Support that disappears.
+            </h2>
+            <p class="final-sub">
+              AERO-C. Designed for recovery, crafted for comfort.
+            </p>
+          </div>
+          <div
+            id="beat-5-bottom"
+            class="beat beat-final-bottom"
+            style="opacity: 0; pointer-events: none"
+          >
+            <div class="cta-row">
+              <button
+                type="button"
+                class="btn-primary"
+                onclick="openModal()"
+              >
+                <span>Experience AERO-C</span>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="btn-secondary"
+                onclick="jumpToSpecs()"
+              >
+                See full specs
+              </button>
+            </div>
+            <p class="micro-copy">
+              Engineered for clinics, recovery, and everyday life.
+            </p>
+          </div>
+        </div>
+
+        <!-- Chapter Rail -->
+        <div class="chapter-rail">
+          <button
+            type="button"
+            class="rail-item active"
+            data-beat="0"
+            onclick="jumpToProgress(0.02)"
+          >
+            <span class="rail-label">Intro</span>
+            <span class="rail-tick"></span>
+          </button>
+          <button
+            type="button"
+            class="rail-item"
+            data-beat="1"
+            onclick="jumpToProgress(0.26)"
+          >
+            <span class="rail-label">Structure</span>
+            <span class="rail-tick"></span>
+          </button>
+          <button
+            type="button"
+            class="rail-item"
+            data-beat="2"
+            onclick="jumpToProgress(0.52)"
+          >
+            <span class="rail-label">Breathability</span>
+            <span class="rail-tick"></span>
+          </button>
+          <button
+            type="button"
+            class="rail-item"
+            data-beat="3"
+            onclick="jumpToProgress(0.73)"
+          >
+            <span class="rail-label">Comfort</span>
+            <span class="rail-tick"></span>
+          </button>
+          <button
+            type="button"
+            class="rail-item"
+            data-beat="4"
+            onclick="jumpToProgress(0.97)"
+          >
+            <span class="rail-label">Reveal</span>
+            <span class="rail-tick"></span>
+          </button>
+        </div>
+
+        <div id="loader-pill" class="loader-pill">
+          <span class="loader-dot"></span>
+          <span id="loader-text">CALIBRATING OPTICS 0%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simplified Specifications Section -->
+    <section id="specs" class="specs-section">
+      <div class="specs-glow"></div>
+      <div class="specs-inner">
+        <div style="max-width: 672px">
+          <p class="beat-eyebrow">Specifications</p>
+          <h2 class="heading-gradient specs-title">Simple by design.</h2>
+          <p class="supporting-copy" style="margin-top: 16px">
+            Five essential details working together in one lightweight 3D
+            printed cervical splint.
+          </p>
+        </div>
+
+        <div class="specs-card">
+          <div class="specs-card-head">
+            <div>
+              <h3
+                style="
+                  font-size: 16px;
+                  font-weight: 600;
+                  color: rgba(255, 255, 255, 0.9);
+                "
+              >
+                AERO-C Key Specs
+              </h3>
+              <p
+                style="
+                  margin-top: 2px;
+                  font-size: 12px;
+                  color: rgba(255, 255, 255, 0.5);
+                "
+              >
+                Core structure &amp; fit details
+              </p>
+            </div>
+            <button
+              type="button"
+              class="cta-gradient-border"
+              onclick="openModal()"
+            >
+              Discover AERO-C
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#00D6FF"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <div>
+            <div class="specs-row">
+              <div class="spec-label">3D Printed</div>
+              <div class="spec-value">
+                Lightweight single-piece 3D printed matte-black shell.
+              </div>
+            </div>
+            <div class="specs-row">
+              <div class="spec-label">Perforations</div>
+              <div class="spec-value">
+                Open airflow perforations across the shell to keep skin cool.
+              </div>
+            </div>
+            <div class="specs-row">
+              <div class="spec-label">Chin Support</div>
+              <div class="spec-value">
+                Raised, cushioned chin support for soft, steady comfort.
+              </div>
+            </div>
+            <div class="specs-row">
+              <div class="spec-label">Side Window</div>
+              <div class="spec-value">
+                Large open side window for breathability and easy access.
+              </div>
+            </div>
+            <div class="specs-row">
+              <div class="spec-label">Rear Strap Slots</div>
+              <div class="spec-value">
+                Integrated rear strap slots for a simple, secure, adjustable
+                fit.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="footer">
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <p
+              style="
+                font-weight: 500;
+                letter-spacing: 0.16em;
+                color: rgba(255, 255, 255, 0.72);
+              "
+            >
+              AERO-C
+            </p>
+            <p>
+              Engineered for clinics, recovery, and everyday life. Add approved
+              regulatory clearances or clinical labeling prior to commercial
+              distribution.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="replay-btn"
+            onclick="jumpToProgress(0)"
+          >
+            Replay Sequence ↑
+          </button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- Experience AERO-C Modal -->
+    <div id="modal" class="modal-backdrop" onclick="closeModal()">
+      <div class="modal-box" onclick="event.stopPropagation()">
+        <div class="modal-glow"></div>
+        <div class="modal-head">
+          <div>
+            <p
+              style="
+                font-size: 11px;
+                font-weight: 600;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                color: var(--cyan);
+              "
+            >
+              AERO-C Showcase
+            </p>
+            <h3
+              class="heading-gradient"
+              style="margin-top: 6px; font-size: 26px; font-weight: 600"
+            >
+              Experience AERO-C
+            </h3>
+          </div>
+          <button
+            type="button"
+            class="close-btn"
+            onclick="closeModal()"
+            aria-label="Close modal"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <form
+          id="modal-form"
+          onsubmit="submitModal(event)"
+          style="
+            position: relative;
+            margin-top: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+          "
+        >
+          <p style="font-size: 14px; color: var(--text-body)">
+            Select how you would like to explore the AERO-C 3D printed cervical
+            splint.
+          </p>
+
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <button
+              type="button"
+              class="track-option selected"
+              data-track="Clinic & Rehabilitation Evaluation"
+              onclick="selectTrack(this)"
+            >
+              <div
+                style="
+                  font-size: 14px;
+                  font-weight: 500;
+                  color: rgba(255, 255, 255, 0.9);
+                "
+              >
+                Clinic &amp; Rehabilitation Evaluation
+              </div>
+              <div
+                style="
+                  margin-top: 3px;
+                  font-size: 12px;
+                  color: rgba(255, 255, 255, 0.55);
+                "
+              >
+                Request a practitioner evaluation unit and sizing dossier.
+              </div>
+            </button>
+            <button
+              type="button"
+              class="track-option"
+              data-track="Personal Recovery Interest"
+              onclick="selectTrack(this)"
+            >
+              <div
+                style="
+                  font-size: 14px;
+                  font-weight: 500;
+                  color: rgba(255, 255, 255, 0.9);
+                "
+              >
+                Personal Recovery Interest
+              </div>
+              <div
+                style="
+                  margin-top: 3px;
+                  font-size: 12px;
+                  color: rgba(255, 255, 255, 0.55);
+                "
+              >
+                Receive availability updates and fitting partner locations.
+              </div>
+            </button>
+            <button
+              type="button"
+              class="track-option"
+              data-track="Design & Material Dossier"
+              onclick="selectTrack(this)"
+            >
+              <div
+                style="
+                  font-size: 14px;
+                  font-weight: 500;
+                  color: rgba(255, 255, 255, 0.9);
+                "
+              >
+                Design &amp; Material Dossier
+              </div>
+              <div
+                style="
+                  margin-top: 3px;
+                  font-size: 12px;
+                  color: rgba(255, 255, 255, 0.55);
+                "
+              >
+                Access 3D geometry overview, material specs, and airflow data.
+              </div>
+            </button>
+          </div>
+
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+              gap: 12px;
+            "
+          >
+            <div>
+              <label
+                style="
+                  display: block;
+                  margin-bottom: 6px;
+                  font-size: 12px;
+                  color: var(--text-body);
+                "
+                >Email</label
+              >
+              <input
+                id="modal-email"
+                type="email"
+                required
+                placeholder="name@clinic.org"
+                class="field-input"
+              />
+            </div>
+            <div>
+              <label
+                style="
+                  display: block;
+                  margin-bottom: 6px;
+                  font-size: 12px;
+                  color: var(--text-body);
+                "
+                >Organization (Optional)</label
+              >
+              <input
+                id="modal-org"
+                type="text"
+                placeholder="Optional"
+                class="field-input"
+              />
+            </div>
+          </div>
+
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: flex-end;
+              padding-top: 6px;
+            "
+          >
+            <button
+              type="submit"
+              class="btn-primary"
+              style="padding: 10px 20px; font-size: 12px"
+            >
+              Request Access →
+            </button>
+          </div>
+        </form>
+
+        <div
+          id="modal-success"
+          style="
+            display: none;
+            position: relative;
+            margin-top: 24px;
+            padding: 18px 0;
+            text-align: center;
+          "
+        >
+          <p
+            id="modal-success-title"
+            style="
+              font-size: 18px;
+              font-weight: 500;
+              color: rgba(255, 255, 255, 0.95);
+            "
+          ></p>
+          <p
+            id="modal-success-desc"
+            style="
+              margin-top: 8px;
+              font-size: 14px;
+              color: var(--text-body);
+            "
+          ></p>
+          <button
+            type="button"
+            class="cta-gradient-border"
+            style="margin-top: 20px; padding: 9px 22px"
+            onclick="closeModal()"
+          >
+            Return to Showcase
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const TOTAL_FRAMES = 118;
+      const LAST_INDEX = TOTAL_FRAMES - 1;
+      const frames = new Array(TOTAL_FRAMES).fill(null);
+
+      const sectionEl = document.getElementById("overview");
+      const canvas = document.getElementById("aero-canvas");
+      const ctx = canvas.getContext("2d", { alpha: false });
+      const navbar = document.getElementById("navbar");
+      const loaderPill = document.getElementById("loader-pill");
+      const loaderText = document.getElementById("loader-text");
+      const auraGlow = document.getElementById("aura-glow");
+
+      const beat1Top = document.getElementById("beat-1-top");
+      const beat1Bot = document.getElementById("beat-1-bottom");
+      const beat2 = document.getElementById("beat-2");
+      const beat3 = document.getElementById("beat-3");
+      const beat4 = document.getElementById("beat-4");
+      const beat5Top = document.getElementById("beat-5-top");
+      const beat5Bot = document.getElementById("beat-5-bottom");
+
+      const navLinks = document.querySelectorAll(".nav-link");
+      const railItems = document.querySelectorAll(".rail-item");
+
+      let targetCam = { frame: 0, zoom: 1.0 };
+      let currentCam = { frame: -1, zoom: 1.0 };
+      let loadedCount = 0;
+
+      function frameUrl(index) {
+        return (
+          "./public/frames/frame-" + String(index + 1).padStart(3, "0") + ".webp"
+        );
+      }
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function interp(val, inputArr, outputArr) {
+        if (val <= inputArr[0]) return outputArr[0];
+        if (val >= inputArr[inputArr.length - 1])
+          return outputArr[outputArr.length - 1];
+        for (let i = 0; i < inputArr.length - 1; i++) {
+          if (val >= inputArr[i] && val <= inputArr[i + 1]) {
+            const t = (val - inputArr[i]) / (inputArr[i + 1] - inputArr[i]);
+            return outputArr[i] + t * (outputArr[i + 1] - outputArr[i]);
+          }
+        }
+        return outputArr[0];
+      }
+
+      function mapProgressToCamera(p) {
+        const clamped = Math.max(0, Math.min(1, p));
+        if (clamped <= 0.15) {
+          const t = clamped / 0.15;
+          return { frame: t * 14, zoom: 1.0 + t * 0.01 };
+        }
+        if (clamped <= 0.4) {
+          const t = (clamped - 0.15) / 0.25;
+          return { frame: 14 + t * 40, zoom: 1.01 + t * 0.025 };
+        }
+        if (clamped <= 0.65) {
+          const t = (clamped - 0.4) / 0.25;
+          return { frame: 54 + t * 44, zoom: 1.035 + t * 0.045 };
+        }
+        if (clamped <= 0.82) {
+          const t = (clamped - 0.65) / 0.17;
+          if (t <= 0.55) {
+            const sub = t / 0.55;
+            return {
+              frame: 98 + sub * (LAST_INDEX - 98),
+              zoom: 1.08 + sub * 0.03,
+            };
+          } else {
+            const sub = (t - 0.55) / 0.45;
+            return {
+              frame: LAST_INDEX - sub * (LAST_INDEX - 96),
+              zoom: 1.11 - sub * 0.02,
+            };
+          }
+        }
+        if (clamped <= 0.96) {
+          const t = easeInOutCubic((clamped - 0.82) / 0.14);
+          return { frame: 96 * (1 - t), zoom: 1.09 - t * 0.09 };
+        }
+        return { frame: 0, zoom: 1.0 };
+      }
+
+      function drawFrame(frameFloat, zoom) {
+        const idx = Math.max(0, Math.min(LAST_INDEX, Math.round(frameFloat)));
+        let img = frames[idx];
+        if (!img) {
+          for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
+            if (idx - offset >= 0 && frames[idx - offset]) {
+              img = frames[idx - offset];
+              break;
+            }
+            if (idx + offset < TOTAL_FRAMES && frames[idx + offset]) {
+              img = frames[idx + offset];
+              break;
+            }
+          }
+        }
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
+        if (!width || !height) return;
+
+        const targetW = Math.round(width * dpr);
+        const targetH = Math.round(height * dpr);
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.fillStyle = "#050505";
+        ctx.fillRect(0, 0, width, height);
+
+        if (!img || !img.complete || img.naturalWidth === 0) return;
+
+        const iw = img.naturalWidth;
+        const ih = img.naturalHeight;
+        const baseScale =
+          width < 768
+            ? Math.min(width / (iw * 0.82), height / ih)
+            : Math.min(width / iw, height / ih) * 0.94;
+        const scale = baseScale * zoom;
+        const drawW = iw * scale;
+        const drawH = ih * scale;
+        const drawX = (width - drawW) * 0.5;
+        const drawY = (height - drawH) * 0.54;
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(img, drawX, drawY, drawW, drawH);
+      }
+
+      function loadSingle(index) {
+        return new Promise((resolve) => {
+          if (frames[index]) return resolve();
+          const img = new Image();
+          img.decoding = "async";
+          img.src = frameUrl(index);
+          img.onload = () => {
+            frames[index] = img;
+            loadedCount++;
+            loaderText.textContent =
+              "CALIBRATING OPTICS " +
+              Math.round((loadedCount / TOTAL_FRAMES) * 100) +
+              "%";
+            if (loadedCount >= TOTAL_FRAMES) {
+              loaderPill.style.opacity = "0";
+              setTimeout(() => {
+                loaderPill.style.display = "none";
+              }, 400);
+            }
+            if (index === 0) {
+              canvas.classList.add("ready");
+              drawFrame(0, 1.0);
+            }
+            resolve();
+          };
+          img.onerror = () => resolve();
+        });
+      }
+
+      async function preloadAll() {
+        await loadSingle(0);
+        const keyframes = [];
+        const rest = [];
+        for (let i = 1; i < TOTAL_FRAMES; i++) {
+          if (i % 6 === 0 || i === LAST_INDEX) keyframes.push(i);
+          else rest.push(i);
+        }
+        await Promise.all(keyframes.map(loadSingle));
+        for (let i = 0; i < rest.length; i += 12) {
+          await Promise.all(rest.slice(i, i + 12).map(loadSingle));
+        }
+      }
+
+      function updateScrollUI() {
+        const scrollY = window.scrollY;
+        navbar.classList.toggle("scrolled", scrollY > 36);
+
+        const maxScroll = sectionEl.offsetHeight - window.innerHeight;
+        const p =
+          maxScroll > 0
+            ? Math.max(0, Math.min(1, (scrollY - sectionEl.offsetTop) / maxScroll))
+            : 0;
+
+        targetCam = mapProgressToCamera(p);
+
+        auraGlow.style.opacity = interp(
+          p,
+          [0, 0.25, 0.55, 0.85, 1],
+          [0.35, 0.45, 0.6, 0.4, 0.42]
+        );
+
+        // Beat 1
+        beat1Top.style.opacity = interp(p, [0, 0.09, 0.155], [1, 1, 0]);
+        beat1Top.style.transform =
+          "translateY(" + interp(p, [0, 0.155], [0, -28]) + "px)";
+        beat1Bot.style.opacity = interp(p, [0, 0.07, 0.135], [1, 0.9, 0]);
+
+        const isDesktop = window.innerWidth >= 768;
+        const yCenter = isDesktop ? "translateY(-50%) " : "";
+
+        // Beat 2
+        beat2.style.opacity = interp(p, [0.14, 0.2, 0.34, 0.41], [0, 1, 1, 0]);
+        beat2.style.transform =
+          yCenter +
+          "translateX(" +
+          interp(p, [0.14, 0.22, 0.34, 0.41], [-40, 0, 0, -24]) +
+          "px)";
+
+        // Beat 3
+        beat3.style.opacity = interp(p, [0.39, 0.45, 0.59, 0.66], [0, 1, 1, 0]);
+        beat3.style.transform =
+          yCenter +
+          "translateX(" +
+          interp(p, [0.39, 0.47, 0.59, 0.66], [40, 0, 0, 24]) +
+          "px)";
+
+        // Beat 4
+        beat4.style.opacity = interp(p, [0.64, 0.7, 0.8, 0.855], [0, 1, 1, 0]);
+        beat4.style.transform =
+          yCenter +
+          "translateX(" +
+          interp(p, [0.64, 0.71, 0.8, 0.855], [-36, 0, 0, -20]) +
+          "px)";
+
+        // Beat 5
+        const op5 = interp(p, [0.85, 0.91, 1], [0, 1, 1]);
+        const y5 = interp(p, [0.85, 0.92, 1], [24, 0, 0]);
+        beat5Top.style.opacity = op5;
+        beat5Top.style.transform = "translateY(" + y5 + "px)";
+        beat5Bot.style.opacity = op5;
+        beat5Bot.style.transform = "translateY(" + y5 + "px)";
+        beat5Bot.style.pointerEvents = p >= 0.87 ? "auto" : "none";
+
+        // Active beat & nav states
+        let activeBeat = 0;
+        if (p < 0.15) activeBeat = 0;
+        else if (p < 0.4) activeBeat = 1;
+        else if (p < 0.65) activeBeat = 2;
+        else if (p < 0.85) activeBeat = 3;
+        else activeBeat = 4;
+
+        railItems.forEach((el, i) => {
+          el.classList.toggle("active", i === activeBeat);
+        });
+
+        let activeNav = "overview";
+        if (scrollY >= sectionEl.offsetTop + maxScroll + 120) activeNav = "specs";
+        else if (p < 0.15) activeNav = "overview";
+        else if (p < 0.4) activeNav = "design";
+        else if (p < 0.65) activeNav = "breathability";
+        else activeNav = "comfort";
+
+        navLinks.forEach((el) => {
+          el.classList.toggle("active", el.dataset.nav === activeNav);
+        });
+      }
+
+      function tick() {
+        if (currentCam.frame < 0) {
+          currentCam.frame = targetCam.frame;
+          currentCam.zoom = targetCam.zoom;
+          drawFrame(currentCam.frame, currentCam.zoom);
+        } else {
+          const fd = targetCam.frame - currentCam.frame;
+          const zd = targetCam.zoom - currentCam.zoom;
+          if (Math.abs(fd) > 0.015 || Math.abs(zd) > 0.0005) {
+            currentCam.frame += fd * 0.16;
+            currentCam.zoom += zd * 0.14;
+            drawFrame(currentCam.frame, currentCam.zoom);
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      window.jumpToProgress = function (targetProgress) {
+        const dist = sectionEl.offsetHeight - window.innerHeight;
+        window.scrollTo({
+          top: sectionEl.offsetTop + dist * targetProgress,
+          behavior: "smooth",
+        });
+      };
+
+      window.jumpToSpecs = function () {
+        document.getElementById("specs").scrollIntoView({ behavior: "smooth" });
+      };
+
+      let selectedTrack = "Clinic & Rehabilitation Evaluation";
+      window.openModal = function () {
+        document.getElementById("modal").classList.add("open");
+      };
+      window.closeModal = function () {
+        document.getElementById("modal").classList.remove("open");
+        document.getElementById("modal-form").style.display = "flex";
+        document.getElementById("modal-success").style.display = "none";
+      };
+      window.selectTrack = function (btn) {
+        document
+          .querySelectorAll(".track-option")
+          .forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedTrack = btn.dataset.track;
+      };
+      window.submitModal = function (e) {
+        e.preventDefault();
+        const email = document.getElementById("modal-email").value.trim();
+        if (!email) return;
+        document.getElementById("modal-form").style.display = "none";
+        document.getElementById("modal-success").style.display = "block";
+        document.getElementById("modal-success-title").textContent =
+          "Request Logged for " + email;
+        document.getElementById("modal-success-desc").textContent =
+          "Your AERO-C " + selectedTrack + " briefing has been queued.";
+      };
+
+      window.addEventListener("scroll", updateScrollUI, { passive: true });
+      window.addEventListener("resize", () => {
+        updateScrollUI();
+        drawFrame(Math.max(0, currentCam.frame), currentCam.zoom);
+      });
+
+      preloadAll();
+      updateScrollUI();
+      requestAnimationFrame(tick);
+    </script>
+  </body>
+</html>
